@@ -1,8 +1,8 @@
 #!/bin/bash
 
-# GeliOC VPN Server Installation Script
+# VPN Genius Server Installation Script
 # Automated setup for Ubuntu 20.04/22.04+
-# Author: GeliOC (AI Assistant)
+# Author: VPN Genius (AI Assistant)
 
 set -e
 
@@ -11,7 +11,7 @@ RED='\033[0;31m'
 GREEN='\033[0;32m'
 NC='\033[0m' # No Color
 
-echo -e "${GREEN}Deploying GeliOC VPN Server Node...${NC}"
+echo -e "${GREEN}Deploying VPN Genius Server Node...${NC}"
 
 # Check for root
 if [ "$EUID" -ne 0 ]; then 
@@ -61,7 +61,7 @@ systemctl enable wg-quick@wg0
 systemctl start wg-quick@wg0
 
 # Create first peer client
-echo "Creating first client: GeliOC-User1..."
+echo "Creating first client: VPN-Genius-User1..."
 CLIENT_PRIV_KEY=$(wg genkey)
 CLIENT_PUB_KEY=$(echo "$CLIENT_PRIV_KEY" | wg pubkey)
 CLIENT_ADDR="10.0.0.2"
@@ -70,7 +70,7 @@ CLIENT_ADDR="10.0.0.2"
 wg set wg0 peer "$CLIENT_PUB_KEY" allowed-ips "$CLIENT_ADDR/32"
 
 # Save Client Config
-cat <<EOF > ~/gelioc-client.conf
+cat <<EOF > ~/vpngenius-client.conf
 [Interface]
 PrivateKey = $CLIENT_PRIV_KEY
 Address = $CLIENT_ADDR/24
@@ -83,9 +83,9 @@ AllowedIPs = 0.0.0.0/0
 PersistentKeepalive = 25
 EOF
 
-echo -e "${GREEN}GeliOC VPN Server Deployment Successful!${NC}"
+echo -e "${GREEN}VPN Genius Server Deployment Successful!${NC}"
 echo "------------------------------------------------"
-echo "Client Config saved at ~/gelioc-client.conf"
+echo "Client Config saved at ~/vpngenius-client.conf"
 echo "You can view the QR code for mobile by running: "
-echo "qrencode -t ansiutf8 < ~/gelioc-client.conf"
+echo "qrencode -t ansiutf8 < ~/vpngenius-client.conf"
 echo "------------------------------------------------"

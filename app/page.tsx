@@ -74,7 +74,7 @@ const GeliOCApp = () => {
           <div className="w-10 h-10 glass-card flex items-center justify-center border-emerald-500/30">
             <Lock className="w-5 h-5 text-emerald-400" />
           </div>
-          <span className="text-2xl font-bold tracking-tight bg-white bg-clip-text text-transparent opacity-90">Geli<span className="text-emerald-400">OC</span></span>
+          <span className="text-2xl font-bold tracking-tight bg-white bg-clip-text text-transparent opacity-90">VPN <span className="text-emerald-400">Genius</span></span>
         </motion.div>
 
         <motion.div
